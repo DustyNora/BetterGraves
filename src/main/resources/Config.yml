@@ -1,0 +1,260 @@
+# =========================================================
+# Storage Settings
+# =========================================================
+
+# Storage type used for grave data.
+# Options:
+# - FLATFILE
+# - MYSQL
+DataStorage: FLATFILE
+
+# Database settings used when DataStorage is MYSQL
+Database:
+  Host: "localhost"
+  Port: 3306
+  Database: "bettergraves"
+  Username: "root"
+  Password: ""
+
+  # Maximum number of database connections kept in the pool
+  MaxConnections: 5
+
+  # Optional explicit table name override
+  # Leave empty to let the plugin choose the table name
+  # Name: ""
+
+  # Prefix added to database table names
+  Prefix: ""
+
+
+# =========================================================
+# General Settings
+# =========================================================
+
+# Debug logging level
+DebugLevel: NONE
+
+# Gives BetterGraves.BreakOtherGraves to all players by default
+# Requires Breaking.Other.RequirePermission to be enabled
+# Requires a restart to fully apply
+GiveBreakOtherGravesPermission: false
+
+# Worlds where graves should not be created
+DisabledWorlds: []
+
+# Create a grave even if the player had no items
+CreateGraveForEmptyInventories: false
+
+# Create daily backup files (only most recent are kept)
+CreateBackups: false
+
+
+# =========================================================
+# Grave Display Settings
+# =========================================================
+
+# Controls how graves are shown in the world
+# Options:
+# - PLAYER_HEAD     Uses the player's skull
+# - DISPLAY_ENTITY  Uses a display entity with a barrier interaction block
+# - CHEST           Uses a fake chest block (items are still stored internally)
+GraveDisplayType: PLAYER_HEAD
+
+DisplayEntity:
+  # Display a complete Paper mannequin instead of a floating player-head item.
+  ShowPlayerModel: true
+
+  # Equipment is copied from the items stored in the grave.
+  ShowArmor:
+    Enabled: true
+    Helmet: true
+    Chestplate: true
+    Leggings: true
+    Boots: true
+  ShowMainHand: true
+  ShowOffHand: true
+
+  # Damage to BetterGraves visual entities is blocked by default.
+  # Players are always handled by the grave claim rules, not these switches.
+  Damage:
+    AllowNonLivingEntities: false
+    AllowLivingEntities: false
+
+GlowingEffect:
+  # Show glow effects near the grave owner.
+  Enabled: true
+
+  # Text glow and head/model outline are independently configurable.
+  Text: true
+  Head: true
+
+  # Maximum distance at which the owner receives the glow markers.
+  Distance: 64
+
+  # Client view distance for the display entities.
+  ViewRange: 96
+
+  # Render brightness override for TextDisplay/ItemDisplay (0-15); this is not world block light.
+  # Paper Mannequins use their entity glow outline instead.
+  Brightness:
+    Block: 15
+    Sky: 15
+
+  # Glow outline color. Supports named Bukkit colors or #RRGGBB.
+  Color: AQUA
+
+
+# =========================================================
+# Breaking Settings
+# =========================================================
+
+Breaking:
+  Default:
+    # Require repeated hits instead of instant break/claim
+    RequireBreakTime: false
+
+    # Total time required to break a grave
+    BreakTime: 10s
+
+    # Time allowed between hits before progress resets
+    HitTimeout: 5s
+
+    # Send chat messages while breaking
+    SendMessage: true
+
+    # Send action bar progress/messages while breaking
+    ActionBarMessage: true
+
+  Own:
+    # Optional overrides for breaking your own grave
+    # Any setting not defined here will use Breaking.Default
+
+  Other:
+    # Allow players to break other players' graves
+    Enabled: false
+
+    # Require the BetterGraves.BreakOtherGraves permission
+    RequirePermission: true
+
+    # Time that must pass before another player's grave can be broken
+    TimeOutBeforeBreakable: 2h
+
+    # Optional overrides for breaking other players' graves
+    # Any setting not defined here will use Breaking.Default
+
+
+# =========================================================
+# Claiming Settings
+# =========================================================
+
+# Maximum distance in blocks used by /graves claimgrave
+GraveClaimDistance: 10
+
+# =========================================================
+# Recovery Compass
+# =========================================================
+
+RecoveryCompass:
+  # Give the player a grave tracker after respawning
+  Enabled: true
+
+  # Use the vanilla recovery compass item instead of a regular compass
+  UseRecoveryCompass: true
+
+  # Add an enchantment glint to make the tracker easy to recognize
+  EnchantedGlow: true
+
+  # Only auto-issue a tracker for a recent grave. Set to '' for no age limit.
+  RespawnWindow: 5m
+
+  # Name and lore shown on the tracker
+  Name: '&b墓地回溯指南针'
+  Lore: '&7右键显示墓地坐标并生成粒子指引'
+
+  ParticleGuide:
+    Enabled: true
+    # Same world required; set MaxDistance to 0 for unlimited range
+    MaxDistance: 256
+
+    # Trail particle appearance and pacing
+    Particle: ENCHANT
+    Count: 3
+    StepSize: 3
+    StepTicks: 1
+    DurationTicks: 100
+    # Minimum interval between particle trails for the same player
+    Cooldown: 2s
+
+
+# =========================================================
+# Grave Limits & Cleanup
+# =========================================================
+
+# Maximum number of graves a player can have at one time
+GraveLimit: 10
+
+# Drop items from the removed grave when the limit is exceeded
+DropItemsOnGraveRemoval: true
+
+# Time before a grave is automatically removed
+# Supports: 10m, 1h, 12h, 1d, 7d
+# Set to '' to disable
+GraveTimeLimit: ''
+
+# Time broken graves are kept before being removed
+# Allows restoring graves if broken early
+# Supports: 10m, 1h, 12h, 1d, 7d
+# Set to '' to disable
+BrokenGraveTimeLimit: 7d
+
+
+# =========================================================
+# Drops & Experience
+# =========================================================
+
+# Chance for each item to be dropped (applies per item)
+PercentageDrops: 100
+
+# Keep all player experience instead of vanilla drop behavior
+KeepAllExp: false
+
+# Keep items that contain matching lore when the player dies
+# %player% can be used here
+# Set to '' to disable
+KeepItemsWithLore: ''
+
+
+DeathNotice:
+  # Send a chat message when a grave is created
+  Enabled: true
+
+  # PRIVATE shows the grave location only to its owner; PUBLIC broadcasts it to online players
+  Visibility: PRIVATE
+
+  # Include the player's name and profile head in the notice
+  ShowPlayerName: true
+  ShowPlayerHead: true
+
+  # MiniMessage format; placeholders: %player%, %world%, %x%, %y%, %z%
+  Format: '<green>%player% 的墓地位置：<white>%x%, %y%, %z% <gray>(%world%)'
+
+# =========================================================
+# Messages / Format
+# =========================================================
+
+Format:
+  GraveBroke: '&aYou broke your grave!'
+  GraveBrokeOther: '&aYou broke %player%''s grave!'
+  GraveLimitBreak: '&cBreaking oldest grave due to limit reached'
+  ItemsNotInCorrectSlot: "&aSome items didn't return to the correct slot"
+  NotYourGrave: '&cNot your grave!'
+  ClickMessage: "&a%player%''s grave. Died at %time%. Reason: %reason%"
+  UnableToClaimDelay: "&cNot able to claim yet! %time% left before you can claim this grave!"
+  NotEnoughPermission: "&cYou don't have permission to do that!"
+  StartedBreakingGrave: "&aStarted breaking grave! Keep hitting to break it!"
+  StoppedBreakingGrave: "&aStopped breaking grave!"
+
+  Grave:
+    Top: '%player% died here!'
+    Middle: 'Died at %time%'
+    Bottom: 'Reason: %reason%'

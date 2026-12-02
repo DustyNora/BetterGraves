@@ -1,0 +1,19 @@
+name: ${project.name}
+version: "${project.version}"
+main: com.dustynora.bettergraves.BetterGraves
+description: Reliable Minecraft grave and item recovery
+api-version: '1.21'
+author: DustyNora
+website: https://github.com/DustyNora/BetterGraves
+folia-supported: true
+softdepend: [PvPManager, Slimefun, NBTAPI]
+commands:
+  graves:
+    description: BetterGraves commands
+permissions:
+  BetterGraves.AllowGrave:
+    description: Allows the player to create graves
+    default: true
+  BetterGraves.BreakOtherGraves:
+    description: Allows breaking other players' graves
+    default: op
